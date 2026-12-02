@@ -2,26 +2,27 @@
 \usepackage[colorlinks=true,linkcolor=blue]{hyperref} % Links internos e externos
 \usepackage{bookmark} % Salto na hierarquia do documento (part to sec).
 \usepackage[brazilian]{babel} % 28/04/2026 Idioma principal
-\usepackage[babel,final]{microtype} % Justificação (compilação final)
+\usepackage[babel,final,expansion=false]{microtype} % Justificação (compilação final)
 \hbadness=10000 % Tolerância do aviso de linha (sloppy).
 \usepackage[cmyk]{xcolor} % Cores cmyk (impressão)
 %\usepackage[default]{fontsetup}
 \usepackage[none]{hyphenat} % Remover hifenizações
 \usepackage[useregional]{datetime2} % Data no formato do idioma do documento
-
-\usepackage{calc, parselines} % Símbolos matemáticos simples e processamento do texto 13/06/2026
+\usepackage{silence} % Menos mensagens no log.
+% \usepackage{calc, parselines} % Símbolos matemáticos simples e processamento do texto 13/06/2026
 \usepackage[maxlevel=7]{csquotes}
 %\usepackage{unicode-math}
-\usepackage{etoolbox} % for \ifstrempty e final dos livros.
-\usepackage{setspace} % Espaçamento entre linhas
+%\usepackage{setspace} % Espaçamento entre linhas
 \usepackage{fancybox, graphicx} % Caixas de texto e figuras/gráficos 03/05/2026
-\usepackage{geometry, multicol} % dimensões, colunas
-\usepackage{hologo, url} % TeX logos e urls.
-\usepackage{balance} % colunas balanceadas
+\usepackage{multicol} % Colunas.
+\usepackage{hologo} % TeX logos.
+
+\interfootnotelinepenalty=10000 % Impede que uma nota de rodapé seja dividida entre colunas
+\vfuzz=3pt % Evita avisos de Overfull \vbox por diferenças mínimas (< 1mm)
 
 % Cores
 \definecolor{Black}{cmyk}{1, 1, 1, 1} % Preto puro
-\definecolor{Cinza}{cmyk}{0, 0, 0, 0.85}
+\definecolor{Cinza}{cmyk}{0, 0, 0, 0.9}
 \definecolor{AzulMarinho}{cmyk}{1, 1, 0, 0.5}
 \definecolor{Azul}{cmyk}{1, 1, 0, 0.4}
 %\definecolor{VermelhoVivo}{cmyk}{0, 1, 1, 0.25} % Opção 1
@@ -63,14 +64,26 @@
 \newcommand{\orange}[1]{{\color{Laranja}#1}}
 \newcommand{\brown}[1]{{\color{Marrom}#1}}
 
+\makeatletter
+
 % Título curto em coluna única e entrada no sumário, conteúdo em coluna dupla e
 % última página balanceada
-\newcommand{\ShortTitle}[1]{
-%\flushcolsend
-\clearpage\gdef\theshorttitle{#1}\gdef\webbook{#1}\twocolumn[\vspace{-6ex}\section*{}\addcontentsline{toc}{section}{#1}\begin{center}{\LARGE\centering\bfseries #1 \par}\end{center}]
-%\flushend
-} % Funcional
-%\newcommand{\ShortTitle}[1]{\flushcolsend\clearpage\gdef\theshorttitle{#1}\gdef\webbook{#1}\twocolumn[\vspace{-6ex}\section*{}\addcontentsline{toc}{section}{#1}\begin{center}{\Large\centering\bfseries #1 \par}\end{center}]\flushend}
+% \newcommand{\ShortTitle}[1]{\clearpage\gdef\theshorttitle{#1}\gdef\webbook{#1}\twocolumn[\vspace{-7ex}\phantomsection\addcontentsline{toc}{section}{#1}\begin{center}{\LARGE\centering\bfseries #1 \par}\end{center}]} % Funcional
+\newcommand{\ShortTitle}[1]{% Teste
+  \clearpage
+  \gdef\theshorttitle{#1}%
+  \gdef\webbook{#1}%
+  \twocolumn[%
+    \vspace{-7ex}%
+    \phantomsection
+    \addcontentsline{toc}{section}{#1}%
+    \begin{center}
+      {\LARGE\bfseries #1\par}%
+    \end{center}
+    \vspace{1ex}%
+  ]}
+
+\makeatother
 
 \newcommand{\theshorttitle}{} % inicializa
 
@@ -85,11 +98,11 @@
 \newcommand{\MT}{\centering\Large\bfseries\Black} % Funcional
 
 % Capítulo comum
-\newcommand{\Chap}[1]{{\Large\bfseries\vspace{1.78ex}\centering\setcounter{footnote}{0}\parindent=0mm #1\nopagebreak\par}\def\webchap{#1:}\nopagebreak}
-\newcommand{\OneChap}{{\Large\bfseries\setcounter{footnote}{0}\vspace{1.78ex}}\def\webchap{}}
-\newcommand{\ChapOne}[1]{{\Large\bfseries\setcounter{footnote}{0}\vspace{1.78ex}}\def\webchap{#1:}}
-\newcommand{\PsalmChap}[1]{{\Large\bfseries\vspace{1.78ex}\centering\setcounter{footnote}{0} #1\nopagebreak\par}\def\webchap{#1:}\nopagebreak}
-\newcommand{\PoetryChap}[1]{{\Large\bfseries\vspace{1.78ex}\centering\setcounter{footnote}{0} #1\nopagebreak\par}\def\webchap{#1:}\nopagebreak}
+\newcommand{\Chap}[1]{{\Large\bfseries\vspace{1.78ex}\centering\setcounter{footnote}{0}\parindent=0mm #1\nopagebreak\par}\gdef\webchap{#1:}\nopagebreak}
+\newcommand{\OneChap}{{\Large\bfseries\setcounter{footnote}{0}\vspace{1.78ex}}\gdef\webchap{}}
+\newcommand{\ChapOne}[1]{{\Large\bfseries\setcounter{footnote}{0}\vspace{1.78ex}}\gdef\webchap{#1:}}
+\newcommand{\PsalmChap}[1]{{\Large\bfseries\vspace{1.78ex}\centering\setcounter{footnote}{0} #1\nopagebreak\par}\gdef\webchap{#1:}\nopagebreak}
+\newcommand{\PoetryChap}[1]{{\Large\bfseries\vspace{1.78ex}\centering\setcounter{footnote}{0} #1\nopagebreak\par}\gdef\webchap{#1:}\nopagebreak}
 
 % Parágrafo de abertura de capítulo
 \newcommand{\PP}{\par\noindent}
@@ -114,12 +127,27 @@
 \makeatletter
 
 % Garantia incondicional: injeta \\vfill\\relax antes do rodapé em qualquer página.
+%\renewcommand{\m@mopfootnote}{\setbox\@outputbox \vbox{%
+%  \boxmaxdepth\@maxdepth
+%  \@tempdima\dp\@cclv 
+%  \unvbox\@cclv%
+%  \vskip-\@tempdima%
+%  \vfill\relax % Expande o espaço em branco antes da nota
+%  \vskip \skip\footins%
+%  \color@begingroup%
+%    \normalcolor%
+%    \footnoterule%
+%    \unvbox \footins%
+%  \color@endgroup}} % Funcional
+
+% Garantia incondicional: injeta \\vfill\\relax antes do rodapé em qualquer página.
+\newif\if@balancing \@balancingfalse % Teste
 \renewcommand{\m@mopfootnote}{\setbox\@outputbox \vbox{%
   \boxmaxdepth\@maxdepth
   \@tempdima\dp\@cclv 
   \unvbox\@cclv%
   \vskip-\@tempdima%
-  \vfill\relax % Expande o espaço em branco antes da nota
+  \if@balancing\else\vfill\relax\fi
   \vskip \skip\footins%
   \color@begingroup%
     \normalcolor%
@@ -127,51 +155,31 @@
     \unvbox \footins%
   \color@endgroup}}
 
-% % Inicia o multicols no começo do sumário (executado uma vez na primeira compilação)
-% \AtBeginDocument{%
-%   \addtocontents{toc}{\string\begin{multicols}{3}}%
-% }
 
-% % Fecha o multicols atual ANTES de escrever a linha da parte
-% \pretocmd{\@part}{%
-%   \addtocontents{toc}{\string\end{multicols}}%
-% }{}{}
-%
-% % Abre um novo multicols DEPOIS de escrever a linha da parte
-% \apptocmd{\@part}{%
-%   \addtocontents{toc}{\string\begin{multicols}{3}}%
-% }{}{}
-%
-% % Fecha o último bloco multicols no final do documento
-% \AtEndDocument{%
-%   \addtocontents{toc}{\string\end{multicols}}%
-% }
+% Nota de rodapé com letras entre colchetes.
+\renewcommand{\thefootnote}{\textcolor{footcolor}{\small[\alph{footnote}]}} % Funcional
 
-% Nota de rodapé com símbolo personalizado
-% \renewcommand{\thefootnote}{\small\alph{footnote})} % letras % Anterior
-\renewcommand{\thefootnote}{\small[\alph{footnote}]} % letras
+% Formatação da marca NO TEXTO
+\renewcommand{\@makefnmark}{\hbox{\raisebox{0.5ex}{\textcolor{footcolor}{\@thefnmark}}}} % Funcional
 
-% Formatação da marca
-\renewcommand{\@makefnmark}{%
-%\hbox{\raisebox{0.5ex}{\textcolor{footcolor}{\@thefnmark)}}} % Anterior
-\hbox{\raisebox{0.5ex}{\textcolor{footcolor}{\@thefnmark}}} % 
-}
+% Formatação da marca NO RODAPÉ (alinhada na linha de base)
+\renewcommand{\makefootmark}{\makebox[\footmarkwidth][l]{\textcolor{footcolor}{\@thefnmark}}~} % Funcional
 
 % Define FTNT, uma cor 'footcolor' com a cor atual etc.
-\newcommand{\FTNT}[2]{\colorlet{footcolor}{.}\footnote{\textcolor{footcolor}{\hspace{0.5mm}#2}}}
+\newcommand{\FTNT}[2]{\colorlet{footcolor}{.}\footnote{\textcolor{footcolor}{\hspace{0.5mm}#2}}} % Funcional
 
-\newcommand{\XREF}[2]{
-\footnote{\textcolor{Black}{
+\newcommand{\XREF}[2]{\colorlet{footcolor}{.}\footnote{\textcolor{footcolor}{
 \bfseries\itshape#2}}}
 
-\newcommand{\RQ}[1]{\FTNT{}{\itshape\FR #1}}
+% Referência Cruzada
+\newcommand{\RQ}[1]{\FTNT{}{\itshape\FR #1}} % Funcional
 
 \makeatother
 
 % Referência para rodapé (Negrito)
 \newcommand{\FR}[1]{\bfseries#1}
 
-% Adição de texto (ex.: {\\ADD{...}})
+% Adição de texto em itálico (ex.: {\\ADD{...}})
 \newcommand{\ADD}[1]{\textit{#1}}
 
 % Título dos salmos

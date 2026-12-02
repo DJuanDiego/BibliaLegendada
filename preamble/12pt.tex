@@ -4,7 +4,27 @@
 \newcommand{\TextSize}{\fontsize{\normalsize}{\normalsize}}
 
 \input{preamble/base_format.tex}
-\geometry{inner=1in,outer=0.75in,top=0.75in,bottom=0.75in,includehead=true,columnsep=15.6pt,headsep=12pt}
+% \geometry{inner=1in,outer=0.75in,top=0.75in,bottom=0.75in,includehead=true,columnsep=15.6pt,headsep=12pt}
+
+% Substituição do pacote geometry
+% 1. Tamanho do papel (Letter: 11in x 8.5in)
+\setstocksize{11in}{8.5in}
+\settrimmedsize{\stockheight}{\stockwidth}{*}
+\settrims{0pt}{0pt}
+
+% 2. Margens horizontais (inner = 1in, outer = 0.75in)
+\setlrmarginsandblock{1in}{0.75in}{*}
+
+% 3. Cabeçalho e margens verticais (top = 0.75in com includehead, bottom = 0.75in)
+\setheadfoot{14.5pt}{30pt} % \headheight = 14.5pt, \footskip = 30pt (valores do seu log)
+\setheaderspaces{*}{12pt}{*} % \headsep = 12pt
+\setulmarginsandblock{0.75in}{0.75in}{*}
+
+% 4. Separação entre colunas
+\setlength{\columnsep}{15.6pt}
+
+% 5. Aplica e valida todas as medidas (obrigatório no memoir)
+\checkandfixthelayout
 
 \linespread{0.98}
 
