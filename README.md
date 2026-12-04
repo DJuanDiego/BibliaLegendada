@@ -121,17 +121,39 @@ Foram utilizados alguns Shell Scripts com expressões regulares para manipulaç�
 
 Todas as Escrituras em português citadas são da Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio, e Marco Teles, [Bíblia Livre](http://sites.google.com/site/biblialivre/) - fevereiro de 2018. Licença Creative Commons Atribuição 4.0 Brasil [Creative Commons Brasil 4.0](http://creativecommons.org/licenses/by/4.0/br/). Reprodução permitida desde que devidamente mencionados fonte e autores.
 
-<!-- Ela tem como base o <i>Textus Receptus</i> no novo testamento.
+Ela tem como base o <i>Textus Receptus</i> no novo testamento. Alguns trechos foram reconstruídos a partir da versão da almeida de 1819.
 
+## Compilação
+
+Todo o projeto foi realizado e compilado com versões do LaTex em máquinas Linux, os comandos abaixo são para esta configuração.
+
+Para gerar os arquivos pdf, logs e demais execute os seguintes comandos após clonar o projeto ou extrair os arquivos compactados:
+
+```sh
+$ cd BibliaLegendada/ # Desconsiderar se o terminal já estiver no diretório
+$ mkdir output
+$ lualatex -interaction=nonstopmode -file-line-error --output-dir=output/ *.tex
+```
+
+Após isso os arquivos serão gerados dentro do diretório `output/`.
 
 ## Contribuição
 
-Todo o texto bíblico desta versão é LIVRE para uso. Nenhum valor é cobrado para uso ou download do texto ou do projeto na íntegra.
+Todo o texto bíblico desta versão é LIVRE para uso. **NENHUM VALOR É COBRADO** para uso ou download do texto ou do projeto na íntegra. Assim como ordenado pelo Salvador: 
 
+> [...] recebestes de graça, dai de graça.
+> Mateus 10:8
+
+<!--
 Existe um desejo de minha parte de criar uma versão impressa junto à uma casa publicadora, sem a necessidade de uma editora. Este passo, no entanto, é custoso e está aquém do orçamento do projeto.
-
-Àqueles que desejarem, entretanto, apoiar o projeto ou abençoar o meu trabalho podem fazê-lo através das plataformas abaixo listadas:
-
-[PIX](https://deflow.exchange/qr/projeto) 
-[BTC]()
 --->
+
+Àqueles que desejarem apoiar o projeto ou abençoar o meu trabalho podem fazê-lo através das plataformas abaixo listadas:
+
+PIX -> [https://deflow.exchange/qr/reservado](https://deflow.exchange/qr/reservado)
+
+Bitcoin -> `bc1qwuxmp9nqutup48tenz3n2qdjk6sjpthew72edt`
+<!--- bc1qwuxmp9nqutup48tenz3n2qdjk6sjpthew72edt ---->
+
+LiquidBitcoin -> `lq1qqwrakvcwmqh3jmmt59hq5tq63sr9d0nh36g468hlwvge3a00p39c23a787hqrgu30jqwn2ut6zg8wa5lseayjqhclcekecech`
+<!--- lq1qqwrakvcwmqh3jmmt59hq5tq63sr9d0nh36g468hlwvge3a00p39c23a787hqrgu30jqwn2ut6zg8wa5lseayjqhclcekecech ---->
