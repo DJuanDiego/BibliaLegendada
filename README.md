@@ -142,6 +142,7 @@ Após isso os arquivos serão gerados dentro do diretório `output/`.
 Todo o texto bíblico desta versão é LIVRE para uso. **NENHUM VALOR É COBRADO** para uso ou download do texto ou do projeto na íntegra. Assim como ordenado pelo Salvador: 
 
 > [...] recebestes de graça, dai de graça.
+
 > Mateus 10:8
 
 <!--
