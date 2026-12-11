@@ -1,11 +1,27 @@
-\documentclass[book,a5paper,openright,twoside,12pt]{memoir}
-%\documentclass[a5paper,12pt]{book}
-
-\newcommand{\RV}{0.3ex}
-\newcommand{\TextSize}{\fontsize{\normalsize}{\normalsize}}
+\documentclass[a5paper,openright,twoside,12pt]{memoir}
 
 \input{preamble/base_format.tex}
-\geometry{inner=1in,outer=0.75in,top=0.75in,bottom=0.75in,includehead=true,columnsep=11.0pt,headsep=12pt}
+%\geometry{inner=1in,outer=0.75in,top=0.75in,bottom=0.75in,includehead=true,columnsep=11.0pt,headsep=12pt}
 
-\linespread{1}
+% Substituição do pacote geometry
+% 1. Tamanho do papel 
+\setstocksize{210mm}{148mm}
+\settrimmedsize{\stockheight}{\stockwidth}{\*} 
+\settrims{0pt}{0pt}
+
+% 2. Margens horizontais (inner = 1in, outer = 0.75in)
+\setlrmarginsandblock{0.5in}{0.37in}{\*}
+
+% 3. Cabeçalho e margens verticais (top = 0.75in com includehead, bottom = 0.75in)
+\setheadfoot{7pt}{15pt} 
+\setheaderspaces{\*}{6pt}{\*}
+\setulmarginsandblock{0.37in}{0.37in}{\*}
+
+% 4. Separação entre colunas
+\setlength{\columnsep}{12pt}
+
+% 5. Aplica e valida todas as medidas (obrigatório no memoir)
+\checkandfixthelayout
+
+\linespread{0.9}
 

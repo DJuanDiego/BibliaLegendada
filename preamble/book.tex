@@ -1,42 +1,26 @@
-\documentclass[paper=6in:9in,8pt]{book}
-\usepackage{multicol}
-\usepackage{graphics, fancybox, graphicx}
-\usepackage[brazilian]{babel} % 28/04/2026 Idioma principal
-\usepackage[babel]{microtype}
-\usepackage{calc, parselines}
-\usepackage[colorlinks=true,linkcolor=black]{hyperref}
-\usepackage[paperheight=9in,paperwidth=6in,inner=0.85in,outer=0.5in,top=0.5in,bottom=0.5in,includehead=true,columnsep=11.0pt,headsep=6pt]{geometry}
-%\usepackage[para]{footkmpj}
-\usepackage[marginal2]{../preamble/footkmpj}
-\usepackage{tocloft}
-\usepackage{ucharclasses}
-\usepackage{fontspec} %01/04/2025
-\setmainfont{FreeSerif} % 01/04/2025
-\usepackage{csquotes} %29/04/2026
-\newcommand{\TocFont}{\font\Y="\OtherFontFace:color=000000" at 8pt\Y }
-\newcommand{\TextColor}{:color=000000}
-\newcommand{\TinyFontSize}{6.8pt}
-\newcommand{\FnMarkFont}{\font\Z="FreeSerif:color=000000" at 6pt \Z }
-\newcommand{\IntroColor}{:color=000000}
-\newcommand{\WJColor}{:color=000000}
-\newcommand{\BlueColor}{:color=000000}
-\newcommand{\GreenColor}{:color=000000}
-\newcommand{\YellowColor}{:color=000000}
-\newcommand{\WJ}{\BDB}
-% Cores da legenda
-\newcommand{\azulcolor}{:color=0000cc}
-\newcommand{\vermcolor}{:color=ff0000}
-\newcommand{\verdecolor}{:color=007600}
-\newcommand{\roxcolor}{:color=a010a0}
-\newcommand{\magcolor}{:color=fa0d7f}
-\newcommand{\larcolor}{:color=ff7700}
-\newcommand{\marcolor}{:color=a4572e}
+\documentclass[openright,twoside,8pt]{memoir}
 
-\newcommand{\RaiseVerse}{2pt}
-\newcommand{\FnSize}{6pt}
-\newcommand{\TextSize}{8pt}
-\newcommand{\MTSize}{12pt}
-\newcommand{\MTBSize}{10.664pt}
-\newcommand{\MTCSize}{9.336pt}
-\newcommand{\MTDSize}{8.664pt}
-\newcommand{\VerseFontSize}{6pt}
+\input{preamble/base\_format.tex}
+
+% Substituição do pacote geometry
+% 1. Tamanho do papel (Letter: 11in x 8.5in)
+\setstocksize{9in}{6in}
+\settrimmedsize{\stockheight}{\stockwidth}{*}
+\settrims{0pt}{0pt}
+
+% 2. Margens horizontais (inner = 1in, outer = 0.75in)
+\setlrmarginsandblock{0.85in}{0.5in}{*}
+
+% 3. Cabeçalho e margens verticais (top = 0.75in com includehead, bottom = 0.75in)
+\setheadfoot{10pt}{20pt} % \headheight = 14.5pt, \footskip = 30pt (valores do seu log)
+\setheaderspaces{*}{6pt}{*} % \headsep = 12pt
+\setulmarginsandblock{0.5in}{0.5in}{*}
+
+% 4. Separação entre colunas
+\setlength{\columnsep}{11pt}
+
+% 5. Aplica e valida todas as medidas (obrigatório no memoir)
+\checkandfixthelayout
+
+\linespread{0.9}
+

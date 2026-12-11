@@ -1,0 +1,27 @@
+\documentclass[octavopaper, openright,twoside,9pt]{memoir}
+
+\input{preamble/base\_format.tex} % Formato Octavo em milímetros
+%\geometry{paperheight=202mm,paperwidth=135mm,inner=12mm,outer=11mm,top=10mm,bottom=10mm,includehead=true,columnsep=11.0pt,headsep=8pt}
+
+% Substituição do pacote geometry
+% 1. Tamanho do papel (Letter: 11in x 8.5in)
+\setstocksize{202mm}{135mm}
+\settrimmedsize{\stockheight}{\stockwidth}{\*}
+\settrims{0pt}{0pt}
+
+% 2. Margens horizontais (inner = 1in, outer = 0.75in)
+\setlrmarginsandblock{12mm}{11mm}{\*}
+
+% 3. Cabeçalho e margens verticais (top = 0.75in com includehead, bottom = 0.75in)
+\setheadfoot{12pt}{20pt}
+\setheaderspaces{\*}{8pt}{\*}
+\setulmarginsandblock{10mm}{10mm}{\*}
+
+% 4. Separação entre colunas
+\setlength{\columnsep}{11.0pt}
+
+% 5. Aplica e valida todas as medidas (obrigatório no memoir)
+\checkandfixthelayout
+
+\linespread{0.9}
+

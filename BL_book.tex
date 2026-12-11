@@ -1,0 +1,35 @@
+\input{preamble/book}%
+
+\begin{document}%
+% \large % Letra Grande
+\TextColor % Cor preta
+\frenchspacing % Espaço menor após pontuação
+\vfill\eject
+\sloppy % Sem hifenização
+
+\frontmatter
+\input{preamble/CPR}
+\input{preamble/FA}
+\input{preamble/PFC}
+% \clearpage
+
+% Sumário Funcional
+% \settocdepth{section}
+\pagestyle{empty}
+{\tableofcontents*}
+\thispagestyle{empty}
+%		\clearpage
+\mainmatter
+\pagestyle{myheadings}
+
+\makeatletter
+% Define o cabeçalho para páginas pares e ímpares
+% \rightmark captura o primeiro verso da página (marcado pelo \VS no haiola.txt)
+% \leftmark captura o último verso da página [1, 2]
+\def\@evenhead{{\bfseries\rightmark\hfil\thepage\hfil\leftmark}}
+\def\@oddhead{{\bfseries\rightmark\hfil\thepage\hfil\leftmark}}
+\makeatother
+
+\input{source/livros}
+
+\end{document}

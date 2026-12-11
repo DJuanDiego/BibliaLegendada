@@ -1,4 +1,5 @@
 \RequirePackage{fontspec}
+\setmainfont{FreeSerif}[no-math, Ligatures={NoCommon, NoContextual, NoRequired}] % Remover carregamento de símbolos matemático, ligaduras etc.
 \usepackage[colorlinks=true,linkcolor=blue]{hyperref} % Links internos e externos
 \usepackage{bookmark} % Salto na hierarquia do documento (part to sec).
 \usepackage[brazilian]{babel} % 28/04/2026 Idioma principal
@@ -190,6 +191,8 @@
 %\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 
 % Fonte normal
+\newcommand{\RV}{0.3ex}
+\newcommand{\TextSize}{\fontsize{\normalsize}{\normalsize}}
 \newcommand{\NormalFont}{\normalfont}
 \NormalFont
 \newcommand{\SmallFont}{\small}
