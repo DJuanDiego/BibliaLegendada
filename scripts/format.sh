@@ -19,3 +19,10 @@ sed -ri 's/([a-z]|\}{1})\.([A-Z]{1})/\1. \2/g' ../source/{A,N}T/*.tex
 
 # Localizar as ocorrências da expressão 'encima' e numerá-las.
 grep 'encima' ../source/{A,N}T/*.tex | nl
+
+# Remover espaço antes de sinais de pontuação.
+# Para identificar a quantidade de ocorrências e os locais executei:
+# grep -E ' ([,;:.!?])' source/{A,N}T/*
+sed -i -r 's/ ([,;:.!?])\1/g' source/{A,N}T/*
+
+
