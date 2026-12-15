@@ -3,8 +3,9 @@
 *.bak
 *.cb
 *.cb2
-*.fmt
+*.fdb*
 *.fls
+*.fmt
 *.fot
 .*.lb
 *.lof
@@ -23,3 +24,4 @@
 
 # Pastas
 build/
+output/
