@@ -44,7 +44,7 @@ Foram utilizados alguns Shell Scripts com expressões regulares para manipulaç�
       ☑ Esdras<br>
       ☑ Neemias<br>
       ☑ Ester<br>
-      ☐ Jó<br>
+      ☑ Jó<br>
       ☐ Salmos<br>
       ☐ Provérbios<br>
       ☐ Eclesiastes<br>
