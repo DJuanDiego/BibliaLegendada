@@ -1,3 +1,5 @@
+\PassOptionsToPackage{quiet}{fontspec} % Remove os blocos gigantes de Info de fontes do log
+
 \RequirePackage{fontspec}
 \setmainfont{FreeSerif}[no-math, Ligatures={NoCommon, NoContextual, NoRequired}] % Remover carregamento de símbolos matemático, ligaduras etc.
 \usepackage[colorlinks=true,linkcolor=blue]{hyperref} % Links internos e externos
@@ -10,14 +12,16 @@
 \usepackage[none]{hyphenat} % Remover hifenizações
 \usepackage[useregional]{datetime2} % Data no formato do idioma do documento
 \usepackage{silence} % Menos mensagens no log.
+\WarningFilter{varwidth}{Failed to reprocess entire contents}
+\WarningFilter{hyperref}{Token not allowed}
 % \usepackage{calc, parselines} % Símbolos matemáticos simples e processamento do texto 13/06/2026
 \usepackage[maxlevel=7]{csquotes}
-%\usepackage{unicode-math}
 %\usepackage{setspace} % Espaçamento entre linhas
-\usepackage{tcolorbox}
 \usepackage{graphicx} % Figuras/gráficos 03/05/2026
 \usepackage{multicol} % Colunas.
 \usepackage{hologo} % TeX logos.
+\usepackage{tcolorbox, varwidth}
+\tcbuselibrary{skins}
 
 \interfootnotelinepenalty=10000 % Impede que uma nota de rodapé seja dividida entre colunas
 \vfuzz=3pt % Evita avisos de Overfull \vbox por diferenças mínimas (< 1mm)
@@ -76,7 +80,7 @@
   \gdef\theshorttitle{#1}%
   \gdef\webbook{#1}%
   \twocolumn[%
-    \vspace{60mm}%
+    \vspace{10mm}% Revisar em cada formato.
     \phantomsection
     \addcontentsline{toc}{section}{#1}%
     \begin{center}
@@ -194,23 +198,33 @@
 \NormalFont
 \newcommand{\SmallFont}{\small}
 
-\tcbuselibrary{breakable}
+\definecolor{BrancoPapel}{cmyk}{0, 0, 0, 0}
 
-% Cria o comando \caixaredonda{texto}
-\NewDocumentCommand{\caixaredonda}{m}{%
-%  \begin{tcolorbox}[
-  \tcbox[
-    on line, 
-    breakable,
-    colback=white,
-    colframe=black,
-    arc=3mm,
-    boxrule=0.6pt,
-    left=3mm, right=3mm,
-    top=2mm, bottom=2mm,
-%    before skip=8pt,
-%    after skip=8pt,
-    boxsep=0pt
-  ]{#1}%
-%  \end{tcolorbox}%
+\newtcbox{\caixaredonda}{
+    enhanced,
+    on line,
+    tcbox raise base,            % Alinha perfeitamente com a linha de base do texto/número do item
+    varwidth upper,              % Sintaxe correta (sem '=\linewidth'): abraça texto curto e quebra texto longo!
+    arc=3pt,                     % Cantos arredondados suaves
+    colback=BrancoPapel,         % Cor de fundo exata da página
+    colframe=black,              % Borda preta sólida
+    boxrule=0.5pt,               % Espessura da borda
+    boxsep=0pt,                  % Sem margem interna extra
+    top=2pt,                     % Respiro superior
+    bottom=2pt,                  % Respiro inferior
+    left=4pt,                    % Respiro esquerdo
+    right=4pt,                   % Respiro direito
+    before skip=0pt,
+    after skip=0pt
 }
+
+% Configurações específicas para impressão do sumário
+\renewcommand{\cfttocbeforelisthook}{%
+  \setlength{\columnsep}{0.5pt}%
+\renewcommand{\cftdotsep}{1.5}% Aproxima os pontinhos (leaders) se estiver usando
+}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.6em}
+\renewcommand{\@tocrmarg}{2.2em}
+\makeatother
+
